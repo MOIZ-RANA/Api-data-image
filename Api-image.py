@@ -1,11 +1,17 @@
 import requests
 import pandas as pd
 from datetime import datetime
+import os
+from dotenv import load_dotenv
+
 cities=["Multan","Lahore", "Islamabad","Peshawar","Karachi","Quetta","Hyderabad","Faisalabad"]
 records=[]
+load_dotenv()
+api_key=os.getenv("WEATHER_API_KEY")
+
 for city in cities:
     params={
-        "key": "b91949b8a95b4b52bf7130520262404",
+        "key": api_key,
         "q": city
     }
 
